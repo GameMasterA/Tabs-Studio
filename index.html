@@ -1,0 +1,1427 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tabs.tudio | Design. Code. Create.</title>
+    <meta name="description"
+        content="A multi-disciplinary creative studio specializing in Graphic Design, Web Development, and Game Development.">
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- CSS VARIABLES & RESET --- */
+        :root {
+            --bg-color: #050505;
+            --surface-color: #121212;
+            --surface-hover: #1a1a1a;
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0a0;
+            --accent-color: #ff2a2a;
+            /* Premium Red */
+            --accent-glow: rgba(255, 42, 42, 0.4);
+            --border-color: #333333;
+            --font-main: 'Inter', sans-serif;
+            --transition-speed: 0.3s;
+            --container-width: 1200px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: var(--font-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+            /* Hide scrollbar initially for intro */
+            overflow-y: hidden;
+        }
+
+        body.loaded {
+            overflow-y: auto;
+        }
+
+        /* --- ANIMATED INTRO SECTION --- */
+        .intro-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #000;
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.8s ease-in-out, visibility 0.8s;
+        }
+
+        .intro-overlay.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .glitch-text {
+            font-size: 4rem;
+            font-weight: 800;
+            color: white;
+            position: relative;
+            letter-spacing: -2px;
+            animation: fadeInScale 1.5s ease-out forwards;
+        }
+
+        /* Glitch Animation Layers */
+        .glitch-text::before,
+        .glitch-text::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: black;
+        }
+
+        .glitch-text::before {
+            left: 2px;
+            text-shadow: -1px 0 var(--accent-color);
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+            animation: glitch-anim-1 2s infinite linear alternate-reverse;
+        }
+
+        .glitch-text::after {
+            left: -2px;
+            text-shadow: -1px 0 #fff;
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+            animation: glitch-anim-2 3s infinite linear alternate-reverse;
+        }
+
+        @keyframes fadeInScale {
+            0% {
+                opacity: 0;
+                transform: scale(0.8);
+                filter: blur(10px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1);
+                filter: blur(0);
+            }
+        }
+
+        @keyframes glitch-anim-1 {
+            0% {
+                clip-path: inset(20% 0 80% 0);
+            }
+
+            20% {
+                clip-path: inset(60% 0 1% 0);
+            }
+
+            40% {
+                clip-path: inset(40% 0 30% 0);
+            }
+
+            60% {
+                clip-path: inset(80% 0 5% 0);
+            }
+
+            80% {
+                clip-path: inset(10% 0 70% 0);
+            }
+
+            100% {
+                clip-path: inset(30% 0 50% 0);
+            }
+        }
+
+        @keyframes glitch-anim-2 {
+            0% {
+                clip-path: inset(10% 0 60% 0);
+            }
+
+            20% {
+                clip-path: inset(30% 0 20% 0);
+            }
+
+            40% {
+                clip-path: inset(70% 0 10% 0);
+            }
+
+            60% {
+                clip-path: inset(20% 0 50% 0);
+            }
+
+            80% {
+                clip-path: inset(60% 0 30% 0);
+            }
+
+            100% {
+                clip-path: inset(5% 0 80% 0);
+            }
+        }
+
+        /* --- UTILITIES --- */
+        .container {
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-padding {
+            padding: 100px 0;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .text-accent {
+            color: var(--accent-color);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: color 0.3s;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-decoration: none;
+            transition: all var(--transition-speed) ease;
+            border: 1px solid transparent;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-color);
+            color: white;
+            box-shadow: 0 0 15px var(--accent-glow);
+        }
+
+        .btn-primary:hover {
+            background-color: white;
+            color: black;
+            box-shadow: 0 0 25px rgba(255, 255, 255, 0.5);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border-color: var(--border-color);
+            color: white;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-weight: 800;
+            line-height: 1.2;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            letter-spacing: -1px;
+        }
+
+        .subtitle {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto 3rem auto;
+        }
+
+        /* --- ANIMATION CLASSES --- */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- BACKGROUND FX --- */
+        .bg-fx {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            background:
+                radial-gradient(circle at 15% 50%, rgba(255, 42, 42, 0.08), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(20, 20, 20, 1), transparent 40%);
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 0;
+            z-index: 1000;
+            transition: background 0.3s ease, padding 0.3s ease;
+        }
+
+        nav.scrolled {
+            background: rgba(5, 5, 5, 0.85);
+            backdrop-filter: blur(10px);
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: white;
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: var(--accent-color);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            scroll-margin-top: 80px;
+            opacity: 0;
+            /* Hidden initially until intro finishes */
+            transition: opacity 1s ease;
+        }
+
+        .hero.reveal {
+            opacity: 1;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(3rem, 8vw, 6rem);
+            margin-bottom: 20px;
+            letter-spacing: -2px;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        /* --- SECTIONS --- */
+        #about,
+        #services,
+        #portfolio,
+        #testimonials,
+        #instagram,
+        #contact {
+            scroll-margin-top: 80px;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+        }
+
+        .stat-box {
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            padding: 40px;
+            border-radius: 4px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--accent-color);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 10px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: var(--surface-color);
+            padding: 40px 30px;
+            border: 1px solid var(--border-color);
+            transition: all var(--transition-speed);
+            border-radius: 4px;
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-color);
+            background: var(--surface-hover);
+        }
+
+        .service-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(400px circle at var(--mouse-x) var(--mouse-y), rgba(255, 42, 42, 0.1), transparent 40%);
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.5s;
+            pointer-events: none;
+        }
+
+        .service-card:hover::after {
+            opacity: 1;
+        }
+
+        .icon-box {
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+            border-radius: 50%;
+            color: var(--accent-color);
+            transition: background 0.3s;
+        }
+
+        .service-card:hover .icon-box {
+            background: var(--accent-color);
+            color: white;
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 20px;
+        }
+
+        .project-card {
+            position: relative;
+            border-radius: 4px;
+            overflow: hidden;
+            aspect-ratio: 4/3;
+            cursor: pointer;
+        }
+
+        .project-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+            filter: grayscale(100%);
+        }
+
+        .project-card:hover .project-img {
+            transform: scale(1.1);
+            filter: grayscale(0%);
+        }
+
+        .project-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
+            padding: 30px;
+            transform: translateY(100%);
+            transition: transform 0.4s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+        }
+
+        .project-card:hover .project-overlay {
+            transform: translateY(0);
+        }
+
+        /* --- INSTAGRAM SECTION --- */
+        .insta-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            /* Desktop 4 cols */
+            gap: 10px;
+        }
+
+        .insta-card {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            aspect-ratio: 1/1;
+            cursor: pointer;
+        }
+
+        .insta-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .insta-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(3px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .insta-card:hover .insta-img {
+            transform: scale(1.1);
+        }
+
+        .insta-card:hover .insta-overlay {
+            opacity: 1;
+        }
+
+        .insta-icon {
+            color: white;
+            font-size: 2rem;
+            filter: drop-shadow(0 0 5px rgba(0, 0, 0, 0.5));
+            transform: translateY(20px);
+            transition: transform 0.3s ease;
+        }
+
+        .insta-card:hover .insta-icon {
+            transform: translateY(0);
+        }
+
+        @media (max-width: 1024px) {
+            .insta-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .insta-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* --- TESTIMONIALS SECTION --- */
+        .testimonial-carousel {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+            overflow: hidden;
+        }
+
+        .testimonial-track {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .testimonial-slide {
+            min-width: 100%;
+            padding: 0 20px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .t-card {
+            background: var(--surface-color);
+            padding: 50px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+
+        .t-quote-icon {
+            font-size: 3rem;
+            color: var(--accent-color);
+            opacity: 0.2;
+            position: absolute;
+            top: 20px;
+            left: 20px;
+        }
+
+        .t-stars {
+            color: var(--accent-color);
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+
+        .t-text {
+            font-size: 1.1rem;
+            font-style: italic;
+            color: var(--text-primary);
+            margin-bottom: 20px;
+        }
+
+        .t-author {
+            font-weight: 700;
+            color: white;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .t-role {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        /* --- WHY CHOOSE --- */
+        .why-us {
+            background: var(--surface-color);
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .features-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            text-align: center;
+        }
+
+        .features-list li {
+            padding: 20px;
+        }
+
+        .check-icon {
+            width: 24px;
+            height: 24px;
+            stroke: var(--accent-color);
+            margin-bottom: 15px;
+        }
+
+        .features-list h4 {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            color: white;
+        }
+
+        .features-list p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* --- CONTACT SECTION --- */
+        .contact-layout {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 50px;
+        }
+
+        .contact-info h3 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .contact-info p {
+            color: var(--text-secondary);
+            margin-bottom: 30px;
+        }
+
+        .contact-link {
+            display: block;
+            color: var(--text-primary);
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .contact-link strong {
+            color: white;
+            margin-right: 10px;
+        }
+
+        .contact-link:hover {
+            color: var(--accent-color);
+        }
+
+        .contact-form {
+            background: var(--surface-color);
+            padding: 40px;
+            border-radius: 4px;
+            border: 1px solid var(--border-color);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-secondary);
+            margin-bottom: 10px;
+        }
+
+        .form-control {
+            width: 100%;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid var(--border-color);
+            padding: 10px 0;
+            color: white;
+            font-family: var(--font-main);
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-bottom-color: var(--accent-color);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            padding: 50px 0;
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        .social-links {
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .social-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+            border: 1px solid var(--border-color);
+            padding: 8px 16px;
+            border-radius: 20px;
+        }
+
+        .social-link:hover {
+            color: white;
+            border-color: var(--accent-color);
+        }
+
+        .copyright {
+            color: #555;
+            font-size: 0.8rem;
+            margin-top: 20px;
+        }
+
+        /* --- TOAST NOTIFICATION --- */
+        #toast {
+            visibility: hidden;
+            min-width: 250px;
+            background-color: var(--surface-color);
+            color: #fff;
+            text-align: center;
+            border-radius: 4px;
+            padding: 16px;
+            position: fixed;
+            z-index: 2000;
+            left: 50%;
+            bottom: 30px;
+            transform: translateX(-50%);
+            border-left: 4px solid var(--accent-color);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            font-size: 0.9rem;
+        }
+
+        #toast.show {
+            visibility: visible;
+            animation: fadein 0.5s, fadeout 0.5s 2.5s;
+        }
+
+        @keyframes fadein {
+            from {
+                bottom: 0;
+                opacity: 0;
+            }
+
+            to {
+                bottom: 30px;
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeout {
+            from {
+                bottom: 30px;
+                opacity: 1;
+            }
+
+            to {
+                bottom: 0;
+                opacity: 0;
+            }
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            h2 {
+                font-size: 2rem;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: var(--bg-color);
+                padding: 20px;
+                border-bottom: 1px solid var(--border-color);
+                text-align: center;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            .about-grid,
+            .contact-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-btns {
+                flex-direction: column;
+                width: 100%;
+                padding: 0 40px;
+            }
+
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Animated Intro Section -->
+    <div id="intro-overlay" class="intro-overlay">
+        <h1 class="glitch-text" data-text="Tabs.tudio">Tabs.tudio</h1>
+    </div>
+
+    <!-- Background Ambient Effect -->
+    <div class="bg-fx"></div>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="container nav-container">
+            <a href="#home" class="logo">Tabs<span>.tudio</span></a>
+            <div class="hamburger" onclick="toggleMenu()">☰</div>
+            <ul class="nav-links">
+                <li><a href="#home" onclick="toggleMenu()">Home</a></li>
+                <li><a href="#about" onclick="toggleMenu()">About</a></li>
+                <li><a href="#services" onclick="toggleMenu()">Services</a></li>
+                <li><a href="#portfolio" onclick="toggleMenu()">Work</a></li>
+                <li><a href="#testimonials" onclick="toggleMenu()">Testimonials</a></li>
+                <li><a href="#contact" onclick="toggleMenu()">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="home" class="hero">
+        <div class="container hero-content">
+            <h1 class="fade-in-up">Tabs.tudio <br> <span class="text-accent">Design. Code. Create.</span></h1>
+            <p class="fade-in-up">We are a multi-disciplinary creative studio crafting futuristic digital experiences
+                through design, code, and immersive technology.</p>
+            <div class="hero-btns fade-in-up">
+                <a href="#portfolio" class="btn btn-primary">View Work</a>
+                <a href="#contact" class="btn btn-outline">Contact Us</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- About Section -->
+    <section id="about" class="section-padding">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-text fade-in-up">
+                    <h2>Future-Proof <span class="text-accent">Creativity</span></h2>
+                    <p>At Tabs.tudio, we believe that exceptional design meets robust engineering. We are a collective
+                        of designers, developers, and creative technologists obsessed with perfection.</p>
+                    <p>We don't just build websites; we create digital ecosystems. Our approach is rooted in minimalism
+                        and performance, ensuring that every pixel serves a purpose and every line of code is optimized
+                        for speed.</p>
+                    <a href="#services" class="btn btn-outline" style="margin-top: 10px;">Our Expertise</a>
+                </div>
+                <div class="stat-box fade-in-up">
+                    <div class="stat-number">100%</div>
+                    <h3>Commitment</h3>
+                    <p style="color: #a0a0a0; margin-top: 10px;">Dedicated to delivering premium quality, scalable
+                        solutions, and cutting-edge aesthetics for every project.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="section-padding">
+        <div class="container">
+            <div class="text-center fade-in-up">
+                <h2>Our <span class="text-accent">Services</span></h2>
+                <p class="subtitle">Comprehensive digital solutions for modern brands.</p>
+            </div>
+
+            <div class="services-grid">
+                <!-- Service 1 -->
+                <div class="service-card fade-in-up" onmousemove="handleMouseMove(event)">
+                    <div class="icon-box">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
+                            <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
+                            <path d="M2 2l7.586 7.586"></path>
+                            <circle cx="11" cy="11" r="2"></circle>
+                        </svg>
+                    </div>
+                    <h3>Graphic Design</h3>
+                    <p>Branding, visual identity, logos, posters, and social media assets designed to captivate and
+                        convert.</p>
+                </div>
+                <!-- Service 2 -->
+                <div class="service-card fade-in-up" onmousemove="handleMouseMove(event)">
+                    <div class="icon-box">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="16 18 22 12 16 6"></polyline>
+                            <polyline points="8 6 2 12 8 18"></polyline>
+                        </svg>
+                    </div>
+                    <h3>Web Development</h3>
+                    <p>Modern, responsive websites built with semantic HTML, CSS, and JavaScript. Focus on UI/UX and
+                        performance.</p>
+                </div>
+                <!-- Service 3 -->
+                <div class="service-card fade-in-up" onmousemove="handleMouseMove(event)">
+                    <div class="icon-box">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="6" y1="12" x2="10" y2="12"></line>
+                            <line x1="8" y1="10" x2="8" y2="14"></line>
+                            <line x1="15" y1="13" x2="15.01" y2="13"></line>
+                            <line x1="18" y1="11" x2="18.01" y2="11"></line>
+                            <rect x="2" y="6" width="20" height="12" rx="2"></rect>
+                        </svg>
+                    </div>
+                    <h3>Game Development</h3>
+                    <p>Interactive 2D and 3D experiences. From conceptual mechanics to fully playable prototypes.</p>
+                </div>
+                <!-- Service 4 -->
+                <div class="service-card fade-in-up" onmousemove="handleMouseMove(event)">
+                    <div class="icon-box">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect>
+                            <rect x="9" y="9" width="6" height="6"></rect>
+                            <line x1="9" y1="1" x2="9" y2="4"></line>
+                            <line x1="15" y1="1" x2="15" y2="4"></line>
+                            <line x1="9" y1="20" x2="9" y2="23"></line>
+                            <line x1="15" y1="20" x2="15" y2="23"></line>
+                            <line x1="20" y1="9" x2="23" y2="9"></line>
+                            <line x1="20" y1="14" x2="23" y2="14"></line>
+                            <line x1="1" y1="9" x2="4" y2="9"></line>
+                            <line x1="1" y1="14" x2="4" y2="14"></line>
+                        </svg>
+                    </div>
+                    <h3>Creative Tech</h3>
+                    <p>Custom scripting, automation, and creative coding solutions to solve complex digital challenges.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Section -->
+    <section class="section-padding why-us">
+        <div class="container">
+            <div class="text-center fade-in-up" style="margin-bottom: 50px;">
+                <h2>Why <span class="text-accent">Tabs.tudio</span>?</h2>
+            </div>
+            <ul class="features-list">
+                <li class="fade-in-up">
+                    <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                    <h4>Unmatched Creativity</h4>
+                    <p>We push boundaries to deliver unique visuals.</p>
+                </li>
+                <li class="fade-in-up">
+                    <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                    <h4>Professionalism</h4>
+                    <p>Timely delivery and clear communication.</p>
+                </li>
+                <li class="fade-in-up">
+                    <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                    <h4>Modern Tools</h4>
+                    <p>We use latest tech stacks and frameworks.</p>
+                </li>
+                <li class="fade-in-up">
+                    <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                    <h4>Reliability</h4>
+                    <p>Scalable code that stands test of time.</p>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="section-padding">
+        <div class="container">
+            <div class="text-center fade-in-up">
+                <h2>Selected <span class="text-accent">Work</span></h2>
+                <p class="subtitle">A curation of our finest digital projects.</p>
+            </div>
+
+            <div class="portfolio-grid">
+                <div class="project-card fade-in-up">
+                    <img src="Gamers League.png" alt="Project 1" class="project-img">
+                    <div class="project-overlay">
+                        <span class="project-cat">Web Development</span>
+                        <h3 class="project-title">Gamers League</h3>
+                    </div>
+                </div>
+                <div class="project-card fade-in-up">
+                    <img src="20250627_2358_Ahnan Yoghurt Ad_remix_01jysspds0fgbbyhgdnw4yzpx0.png" alt="Project 2"
+                        class="project-img">
+                    <div class="project-overlay">
+                        <span class="project-cat">Graphic Design</span>
+                        <h3 class="project-title">Businesses Branding</h3>
+                    </div>
+                </div>
+                <div class="project-card fade-in-up">
+                    <img src="911 d2.jpg" alt="Project 3" class="project-img">
+                    <div class="project-overlay">
+                        <span class="project-cat">Game Dev</span>
+                        <h3 class="project-title">911 Drift</h3>
+                    </div>
+                </div>
+                <div class="project-card fade-in-up">
+                    <img src="UI UX.png" alt="Project 4" class="project-img">
+                    <div class="project-overlay">
+                        <span class="project-cat">UI/UX</span>
+                        <h3 class="project-title">Online Store</h3>
+                    </div>
+                </div>
+                <div class="project-card fade-in-up">
+                    <img src="Graphic Design.png" alt="Project 6" class="project-img">
+                    <div class="project-overlay">
+                        <span class="project-cat">Graphic Design</span>
+                        <h3 class="project-title">Wedding Sovenier Stickers</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="section-padding">
+        <div class="container">
+            <div class="text-center fade-in-up" style="margin-bottom: 50px;">
+                <h2>What <span class="text-accent">Clients Say</span></h2>
+            </div>
+
+            <div class="testimonial-carousel fade-in-up">
+                <div class="testimonial-track" id="t-track">
+                    <!-- Testimonial 1 -->
+                    <div class="testimonial-slide">
+                        <div class="t-card">
+                            <div class="t-quote-icon">❝</div>
+                            <div class="t-stars">★★★★★</div>
+                            <p class="t-text">"Tabs.tudio transformed our entire brand identity. The attention to detail
+                                perfectly matched our vision. Highly recommended!"</p>
+                            <div class="t-author">CEO, Kays HomeTaste</div>
+                            <div class="t-role"></div>
+                        </div>
+                    </div>
+                    <!-- Testimonial 2 -->
+                    <div class="testimonial-slide">
+                        <div class="t-card">
+                            <div class="t-quote-icon">❝</div>
+                            <div class="t-stars">★★★★★</div>
+                            <p class="t-text">"The web development work was flawless. Fast, responsive, and incredibly
+                                clean code. They truly understand modern UI/UX."</p>
+                            <div class="t-author">CEO, Shot By TB</div>
+                            <div class="t-role"></div>
+                        </div>
+                    </div>
+                    <!-- Testimonial 3 -->
+                    <div class="testimonial-slide">
+                        <div class="t-card">
+                            <div class="t-quote-icon">❝</div>
+                            <div class="t-stars">★★★★★</div>
+                            <p class="t-text">"Creative, professional, and on time. The game development prototype they
+                                built for us exceeded all expectations. A true gem."</p>
+                            <div class="t-author">CEO, Gamers League</div>
+                            <div class="t-role"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Instagram Feed Section -->
+    <section id="instagram" class="section-padding" style="padding-bottom: 50px;">
+        <div class="container">
+            <div class="text-center fade-in-up" style="margin-bottom: 40px;">
+                <h2>Latest on <span class="text-accent">Instagram</span></h2>
+                <a href="https://www.instagram.com/tabs.tudio" target="_blank"
+                    style="color: var(--text-secondary); text-decoration: underline;">@tabs.tudio</a>
+            </div>
+
+            <div class="insta-grid fade-in-up">
+                <div class="insta-card">
+                    <img src="590421746_17842426926663547_7069766421175797632_n.jpg" alt="Instagram Post 1"
+                        class="insta-img">
+                    <div class="insta-overlay">
+                        <svg class="insta-icon" width="40" height="40" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                        </svg>
+                    </div>
+                </div>
+                <div class="insta-card">
+                    <img src="20251214_1832_2025 Wedding Appreciation_remix_01kceykpn2eqv9tvxbdkk5v0fd.png"
+                        alt="Instagram Post 2" class="insta-img">
+                    <div class="insta-overlay">
+                        <svg class="insta-icon" width="40" height="40" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                        </svg>
+                    </div>
+                </div>
+                <div class="insta-card">
+                    <img src="tabstudio.png" alt="Instagram Post 3" class="insta-img">
+                    <div class="insta-overlay">
+                        <svg class="insta-icon" width="40" height="40" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                        </svg>
+                    </div>
+                </div>
+                <div class="insta-card">
+                    <img src="adult weight gain.png" alt="Instagram Post 4" class="insta-img">
+                    <div class="insta-overlay">
+                        <svg class="insta-icon" width="40" height="40" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section-padding">
+        <div class="container">
+            <div class="contact-layout">
+                <div class="contact-info fade-in-up">
+                    <h2>Let's Create <br><span class="text-accent">Together</span></h2>
+                    <p>Have a project in mind? Fill out form below to send us a WhatsApp message and an Email instantly.
+                    </p>
+
+                    <a href="mailto:tabstudioplus@gmail.com" class="contact-link">
+                        <strong>Email:</strong> tabstudioplus@gmail.com
+                    </a>
+
+                    <a href="https://wa.me/2348102793533" target="_blank" class="contact-link">
+                        <strong>WhatsApp:</strong> +234 810 279 3533
+                    </a>
+
+                    <p><strong>Location:</strong> Digital / Global</p>
+                </div>
+
+                <form class="contact-form fade-in-up" id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" class="form-control" required placeholder="Your Name">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" class="form-control" required placeholder="Your Email">
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" rows="4" class="form-control" required
+                            placeholder="Project details..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%; border: none;">Send via
+                        WhatsApp</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="social-links">
+                <a href="https://www.instagram.com/tabs.tudio" class="social-link" target="_blank">Instagram</a>
+                <a href="https://www.tiktok.com/@ataba_4_life" class="social-link" target="_blank">TikTok</a>
+                <a href="https://web.facebook.com/profile.php?id=61584656776901" class="social-link"
+                    target="_blank">Facebook</a>
+                <a href="https://www.youtube.com/channel/UCfGJ3z9GTAE4OfqKa0Q2BMQ" class="social-link"
+                    target="_blank">YouTube</a>
+            </div>
+            <p class="copyright">&copy; 2026 Tabs.tudio. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Toast Notification Element -->
+    <div id="toast">Redirecting to WhatsApp & Email...</div>
+
+    <script>
+        // --- 1. Animated Logo Intro ---
+        window.addEventListener('load', function () {
+            setTimeout(function () {
+                const intro = document.getElementById('intro-overlay');
+                const hero = document.querySelector('.hero');
+
+                intro.classList.add('hidden'); // Fade out intro
+                document.body.classList.add('loaded'); // Enable scroll
+
+                // Reveal hero content after intro disappears
+                setTimeout(() => {
+                    intro.style.display = 'none';
+                    hero.classList.add('reveal');
+                }, 800);
+
+            }, 3000); // 3 seconds wait
+        });
+
+        // --- 2. Testimonials Carousel ---
+        let currentSlide = 0;
+        const track = document.getElementById('t-track');
+        const slides = document.querySelectorAll('.testimonial-slide');
+        const totalSlides = slides.length;
+
+        function moveCarousel() {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            const translateX = -(currentSlide * 100);
+            track.style.transform = `translateX(${translateX}%)`;
+        }
+
+        // Auto-slide every 5 seconds
+        let carouselInterval = setInterval(moveCarousel, 5000);
+
+        // --- Mobile Menu Toggle ---
+        function toggleMenu() {
+            const navLinks = document.querySelector('.nav-links');
+            if (window.innerWidth <= 768) {
+                navLinks.classList.toggle('active');
+            }
+        }
+
+        // --- Sticky Navbar Effect ---
+        window.addEventListener('scroll', function () {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // --- Intersection Observer for Scroll Animations ---
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in-up').forEach(el => {
+            observer.observe(el);
+        });
+
+        // --- Service Card Glow Effect ---
+        function handleMouseMove(e) {
+            const card = e.currentTarget;
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            card.style.setProperty('--mouse-x', `${x}px`);
+            card.style.setProperty('--mouse-y', `${y}px`);
+        }
+
+        // --- Contact Form Handling: WhatsApp & Email ---
+        document.getElementById('contactForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const message = document.getElementById('message').value;
+
+            // WhatsApp Number: 2348102793533
+            const phoneNumber = "2348102793533";
+
+            const waText = `Hello Tabs.tudio!%0A%0A*Name:* ${name}%0A*Email:* ${email}%0A*Message:* ${message}`;
+            const waLink = `https://wa.me/${phoneNumber}?text=${waText}`;
+
+            const mailSubject = `New Inquiry from Website - ${name}`;
+            const mailBody = `Name: ${name}%0D%0AEmail: ${email}%0D%0A%0D%0AMessage:%0D%0A${message}`;
+            const mailLink = `mailto:tabstudioplus@gmail.com?subject=${encodeURIComponent(mailSubject)}&body=${mailBody}`;
+
+            showToast("Redirecting to WhatsApp & Email...");
+
+            // Open WhatsApp
+            window.open(waLink, '_blank');
+
+            // Open Email (small delay to allow popup handler)
+            setTimeout(() => {
+                window.location.href = mailLink;
+            }, 500);
+        });
+
+        function showToast(message) {
+            const toast = document.getElementById("toast");
+            toast.innerText = message;
+            toast.className = "show";
+            setTimeout(function () { toast.className = toast.className.replace("show", ""); }, 3000);
+        }
+    </script>
+</body>
+
+</html>
